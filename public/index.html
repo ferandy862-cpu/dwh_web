@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chinook DWH — Dashboard Analitik Bisnis untuk Data Warehouse toko musik digital">
+  <title>Chinook Analytics — Dashboard Bisnis</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js dari CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Chart.js Data Labels Plugin — menampilkan nilai/nama langsung pada chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css?v=1.0.4">
+
+</head>
+<body>
+  <!-- ========================================================== -->
+  <!-- SIDEBAR NAVIGASI -->
+  <!-- ========================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10" stroke="white" stroke-width="1.8" fill="none"/>
+          <line x1="7" y1="12" x2="7" y2="12" stroke="white" stroke-width="1.8"/>
+          <line x1="9.5" y1="9" x2="9.5" y2="15" stroke="white" stroke-width="1.8"/>
+          <line x1="12" y1="6.5" x2="12" y2="17.5" stroke="white" stroke-width="1.8"/>
+          <line x1="14.5" y1="9" x2="14.5" y2="15" stroke="white" stroke-width="1.8"/>
+          <line x1="17" y1="12" x2="17" y2="12" stroke="white" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>Chinook</h1>
+        <span>DATA WAREHOUSE</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <!-- Menu items akan diisi oleh JavaScript -->
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Ubah Tema">
+        <span class="theme-icon">☀️</span> <span class="theme-text">Light Mode</span>
+      </button>
+      <div class="sidebar-footer-text">
+        <small>Data Warehouse v1.0</small>
+        <small id="sidebar-date"></small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================== -->
+  <!-- AREA KONTEN UTAMA -->
+  <!-- ========================================================== -->
+  <main class="main-content" id="main-content">
+    <!-- Konten halaman akan dimuat di sini oleh JavaScript -->
+    <div class="loading-screen" id="loading-screen">
+      <div class="loading-spinner"></div>
+      <p>Memuat data...</p>
+    </div>
+  </main>
+
+  <!-- ========================================================== -->
+  <!-- MODAL DETAIL & KUSTOMISASI GRAFIK -->
+  <!-- ========================================================== -->
+  <div id="chart-modal" class="chart-modal">
+    <div class="chart-modal-overlay" onclick="closeChartModal()"></div>
+    <div class="chart-modal-content">
+      <div class="chart-modal-header">
+        <h3 id="modal-chart-title">Detail Grafik</h3>
+        <button class="chart-modal-close" onclick="closeChartModal()">&times;</button>
+      </div>
+      <div class="chart-modal-body">
+        <div class="chart-modal-selector">
+          <label>Pilih Tipe Visualisasi:</label>
+          <div class="chart-type-buttons">
+            <button class="btn-chart-type" data-type="bar" onclick="changeModalChartType('bar')">📊 Bar Vertikal</button>
+            <button class="btn-chart-type" data-type="horizontalBar" onclick="changeModalChartType('horizontalBar')">📋 Bar Horizontal</button>
+            <button class="btn-chart-type" data-type="line" onclick="changeModalChartType('line')">📈 Line Chart</button>
+            <button class="btn-chart-type" data-type="doughnut" onclick="changeModalChartType('doughnut')">🍩 Doughnut</button>
+            <button class="btn-chart-type" data-type="pie" onclick="changeModalChartType('pie')">🍕 Pie Chart</button>
+          </div>
+        </div>
+        <div class="modal-chart-container">
+          <canvas id="modal-chart-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- JavaScript Modules -->
+  <!-- ========================================================== -->
+  <script src="/js/api.js?v=1.0.3"></script>
+  <script src="/js/charts.js?v=1.0.3"></script>
+  <script src="/js/dashboard.js?v=1.0.3"></script>
+  <script src="/js/factPage.js?v=1.0.3"></script>
+  <script src="/js/benchmarkPage.js?v=1.0.3"></script>
+  <script src="/js/app.js?v=1.0.3"></script>
+</body>
+</html>
